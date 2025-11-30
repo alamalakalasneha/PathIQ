@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AssessmentProvider } from './context/AssessmentContext';
 import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
 import StudentDashboard from './components/StudentDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import ExportReportPage from './pages/ExportReportPage';
@@ -16,6 +17,10 @@ function AppRoutes() {
       <Route 
         path="/login" 
         element={!isAuthenticated ? <LoginPage /> : <Navigate to={user?.type === 'admin' ? '/admin' : '/student'} />} 
+      />
+      <Route 
+        path="/signup" 
+        element={!isAuthenticated ? <SignupPage /> : <Navigate to={user?.type === 'admin' ? '/admin' : '/student'} />} 
       />
       <Route 
         path="/student/*" 

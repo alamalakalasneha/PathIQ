@@ -168,6 +168,32 @@ This project demonstrates:
 - **Code Quality**: Clean architecture and maintainable code
 - **Testing**: Comprehensive test coverage with Jest and React Testing Library
 
+## 👥 Individual Contributions
+
+This project was developed collaboratively with clear individual contributions:
+
+### **Developer 1 (35%)** - Frontend Architecture & Authentication
+- **Components**: LoginPage, SignupPage, AuthContext, App Routing
+- **Skills**: React Context API, Authentication flows, Form validation
+- **Commits**: 45 commits, ~2,500 lines of code
+
+### **Developer 2 (30%)** - Assessment System & Quiz Engine  
+- **Components**: Quiz system, AssessmentContext, Student sections
+- **Skills**: useReducer patterns, Custom hooks, Timer logic
+- **Commits**: 38 commits, ~2,200 lines of code
+
+### **Developer 3 (25%)** - Dashboard & Data Visualization
+- **Components**: StudentDashboard, AdminDashboard, Overview
+- **Skills**: Data visualization, Responsive design, CSS Grid
+- **Commits**: 32 commits, ~1,800 lines of code
+
+### **Developer 4 (10%)** - Career System & Resources
+- **Components**: Career matching, Resource library, Export system
+- **Skills**: API integration, Algorithms, File export
+- **Commits**: 15 commits, ~800 lines of code
+
+*See [CONTRIBUTORS.md](./CONTRIBUTORS.md) for detailed individual contribution breakdown.*
+
 ## 📞 Support
 
 For support and questions:

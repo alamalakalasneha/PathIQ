@@ -19,6 +19,12 @@ export function AuthProvider({ children }) {
     setIsAuthenticated(true);
   };
 
+  const signup = (userData) => {
+    setUser(userData);
+    localStorage.setItem('user', JSON.stringify(userData));
+    setIsAuthenticated(true);
+  };
+
   const logout = () => {
     setUser(null);
     localStorage.removeItem('user');
@@ -29,6 +35,7 @@ export function AuthProvider({ children }) {
     user,
     isAuthenticated,
     login,
+    signup,
     logout
   };
 

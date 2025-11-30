@@ -2,6 +2,53 @@ import React, { useState } from 'react';
 
 function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState('articles');
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState(null);
+
+  const handleEnrollment = (course) => {
+    if (course.price === 'Free') {
+      alert(`Successfully enrolled in ${course.title}!`);
+    } else {
+      const confirmed = window.confirm(`Enroll in ${course.title} for ${course.price}?`);
+      if (confirmed) {
+        const paymentWindow = window.open('', '_blank', 'width=500,height=600');
+        paymentWindow.document.write(`
+          <html>
+            <head><title>Payment - ${course.title}</title></head>
+            <body style="font-family: Arial; padding: 20px; background: #f5f5f5;">
+              <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h2 style="color: #333; margin-bottom: 20px;">Payment for ${course.title}</h2>
+                <p style="color: #666; margin-bottom: 20px;">Amount: <strong>${course.price}</strong></p>
+                <form>
+                  <div style="margin: 15px 0;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">Card Number:</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                  </div>
+                  <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                      <label style="display: block; margin-bottom: 5px; font-weight: bold;">Expiry:</label>
+                      <input type="text" placeholder="MM/YY" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <div style="flex: 1;">
+                      <label style="display: block; margin-bottom: 5px; font-weight: bold;">CVV:</label>
+                      <input type="text" placeholder="123" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                  </div>
+                  <button type="button" onclick="alert('Payment Successful! You are now enrolled.'); window.close();" style="width: 100%; background: #28a745; color: white; padding: 15px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer;">Pay ${course.price}</button>
+                </form>
+              </div>
+            </body>
+          </html>
+        `);
+      }
+    }
+  };
+
+  const handlePaymentSuccess = (course) => {
+    alert(`Payment successful! You are now enrolled in ${course.title}`);
+    setShowPaymentModal(false);
+    setSelectedCourse(null);
+  };
 
   const resources = {
     articles: [
@@ -33,19 +80,67 @@ function ResourcesPage() {
     videos: [
       {
         id: 1,
-        title: 'Career Assessment Deep Dive',
-        description: 'Understanding your assessment results and what they mean.',
+        title: 'Operating System Introduction',
+        description: 'Complete introduction to operating systems concepts and fundamentals.',
         duration: '15:30',
-        thumbnail: '/api/placeholder/300/200',
-        url: '#'
+        thumbnail: 'https://img.youtube.com/vi/vBURTt97EkA/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=vBURTt97EkA'
       },
       {
         id: 2,
-        title: 'Interview Preparation Masterclass',
-        description: 'Tips and strategies for acing your job interviews.',
+        title: 'Database Management System (DBMS)',
+        description: 'Learn DBMS concepts, normalization, and SQL queries.',
         duration: '22:45',
-        thumbnail: '/api/placeholder/300/200',
-        url: '#'
+        thumbnail: 'https://img.youtube.com/vi/kBdlM6hNDAE/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=kBdlM6hNDAE'
+      },
+      {
+        id: 3,
+        title: 'Computer Networks Basics',
+        description: 'Understanding computer networks, protocols, and communication.',
+        duration: '18:20',
+        thumbnail: 'https://img.youtube.com/vi/VwN91x5i25g/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=VwN91x5i25g'
+      },
+      {
+        id: 4,
+        title: 'Data Structures and Algorithms',
+        description: 'Complete guide to DSA concepts for competitive programming.',
+        duration: '25:15',
+        thumbnail: 'https://img.youtube.com/vi/AT14lCXuMKI/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=AT14lCXuMKI'
+      },
+      {
+        id: 5,
+        title: 'Software Engineering Principles',
+        description: 'Software development lifecycle and engineering practices.',
+        duration: '20:30',
+        thumbnail: 'https://img.youtube.com/vi/O753uuutqH8/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=O753uuutqH8'
+      },
+      {
+        id: 6,
+        title: 'Compiler Design Fundamentals',
+        description: 'Learn compiler design, lexical analysis, and parsing.',
+        duration: '19:45',
+        thumbnail: 'https://img.youtube.com/vi/Qkwj65l_96I/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=Qkwj65l_96I'
+      },
+      {
+        id: 7,
+        title: 'Computer Organization & Architecture',
+        description: 'CPU organization, memory hierarchy, and computer architecture.',
+        duration: '23:10',
+        thumbnail: 'https://img.youtube.com/vi/L3jzkw_2XGQ/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=L3jzkw_2XGQ'
+      },
+      {
+        id: 8,
+        title: 'Theory of Computation',
+        description: 'Automata theory, formal languages, and computational complexity.',
+        duration: '21:25',
+        thumbnail: 'https://img.youtube.com/vi/58N2N7zJGrQ/maxresdefault.jpg',
+        url: 'https://www.youtube.com/watch?v=58N2N7zJGrQ'
       }
     ],
     tools: [
@@ -199,8 +294,22 @@ function ResourcesPage() {
           <div className="videos-grid">
             {resources.videos.map(video => (
               <div key={video.id} className="video-card">
-                <div className="video-thumbnail">
-                  <div className="placeholder-thumbnail">
+                <div className="video-thumbnail" onClick={() => window.open(video.url, '_blank')}>
+                  <img 
+                    src={video.thumbnail} 
+                    alt={video.title}
+                    style={{
+                      width: '100%',
+                      height: '200px',
+                      objectFit: 'cover',
+                      borderRadius: '8px 8px 0 0'
+                    }}
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    }}
+                  />
+                  <div className="placeholder-thumbnail" style={{display: 'none'}}>
                     <i className="fas fa-play"></i>
                   </div>
                   <span className="video-duration">{video.duration}</span>
@@ -208,7 +317,7 @@ function ResourcesPage() {
                 <div className="video-content">
                   <h3>{video.title}</h3>
                   <p>{video.description}</p>
-                  <button className="watch-btn">Watch Now</button>
+                  <button onClick={() => window.open(video.url, '_blank')} className="watch-btn">Watch Now</button>
                 </div>
               </div>
             ))}
@@ -252,7 +361,9 @@ function ResourcesPage() {
                     <span>{course.rating}</span>
                   </div>
                 </div>
-                <button className="enroll-btn">Enroll Now</button>
+                <button className="enroll-btn" onClick={() => handleEnrollment(course)}>
+                  Enroll Now
+                </button>
               </div>
             ))}
           </div>
@@ -294,6 +405,8 @@ function ResourcesPage() {
           <button className="cta-btn">Book Session</button>
         </div>
       </div>
+
+
     </div>
   );
 }

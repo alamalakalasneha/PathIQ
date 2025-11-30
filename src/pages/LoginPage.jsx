@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import Captcha from '../components/Captcha';
+import '../captcha.css';
 
 function LoginPage() {
   const [userType, setUserType] = useState('student');
@@ -7,6 +9,7 @@ function LoginPage() {
     username: '',
     password: ''
   });
+  const [captchaVerified, setCaptchaVerified] = useState(false);
   const { login } = useAuth();
 
   const handleSubmit = (e) => {
@@ -14,6 +17,11 @@ function LoginPage() {
     
     if (!formData.username || !formData.password) {
       alert('Please fill in all fields');
+      return;
+    }
+
+    if (!captchaVerified) {
+      alert('Please verify the captcha first');
       return;
     }
 
@@ -93,6 +101,8 @@ function LoginPage() {
               />
             </div>
             
+            <Captcha onVerify={setCaptchaVerified} />
+            
             <button type="submit" className="login-btn">Login</button>
           </form>
           
@@ -101,7 +111,7 @@ function LoginPage() {
           </div>
           
           <div className="signup-link">
-            Don't have an account? <button type="button" className="link-btn">Sign up here</button>
+            Don't have an account? <button type="button" className="link-btn" onClick={() => window.location.href = '/signup'}>Sign up here</button>
           </div>
         </div>
       </div>

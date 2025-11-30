@@ -85,10 +85,45 @@ function EngineeringCoursesPage() {
     }
   ];
 
-  const handleEnroll = (courseId) => {
-    if (!enrolledCourses.includes(courseId)) {
-      setEnrolledCourses([...enrolledCourses, courseId]);
-      alert('Successfully enrolled in the course!');
+  const handleEnroll = (course) => {
+    if (!enrolledCourses.includes(course.id)) {
+      if (course.price === 'Free') {
+        setEnrolledCourses([...enrolledCourses, course.id]);
+        alert(`Successfully enrolled in ${course.title}!`);
+      } else {
+        const confirmed = window.confirm(`Enroll in ${course.title} for ${course.price}?`);
+        if (confirmed) {
+          const paymentWindow = window.open('', '_blank', 'width=500,height=600');
+          paymentWindow.document.write(`
+            <html>
+              <head><title>Payment - ${course.title}</title></head>
+              <body style="font-family: Arial; padding: 20px; background: #f5f5f5;">
+                <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                  <h2 style="color: #333; margin-bottom: 20px;">Payment for ${course.title}</h2>
+                  <p style="color: #666; margin-bottom: 20px;">Amount: <strong>${course.price}</strong></p>
+                  <form>
+                    <div style="margin: 15px 0;">
+                      <label style="display: block; margin-bottom: 5px; font-weight: bold;">Card Number:</label>
+                      <input type="text" placeholder="1234 5678 9012 3456" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                      <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">Expiry:</label>
+                        <input type="text" placeholder="MM/YY" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                      </div>
+                      <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">CVV:</label>
+                        <input type="text" placeholder="123" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                      </div>
+                    </div>
+                    <button type="button" onclick="alert('Payment Successful! You are now enrolled.'); window.close();" style="width: 100%; background: #28a745; color: white; padding: 15px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer;">Pay ${course.price}</button>
+                  </form>
+                </div>
+              </body>
+            </html>
+          `);
+        }
+      }
     }
   };
 
@@ -166,7 +201,10 @@ function EngineeringCoursesPage() {
 
               <button 
                 className={`enroll-btn ${isEnrolled(course.id) ? 'enrolled' : ''}`}
-                onClick={() => handleEnroll(course.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEnroll(course);
+                }}
                 disabled={isEnrolled(course.id)}
               >
                 {isEnrolled(course.id) ? 'Enrolled ✓' : 'Enroll Now'}

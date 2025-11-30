@@ -1,0 +1,27 @@
+# Code Ownership and Individual Contributions
+
+# Authentication & Routing (Developer 1)
+/src/pages/LoginPage.jsx @developer1
+/src/pages/SignupPage.jsx @developer1  
+/src/context/AuthContext.js @developer1
+/src/App.js @developer1
+
+# Assessment System (Developer 2)
+/src/components/quiz/ @developer2
+/src/context/AssessmentContext.js @developer2
+/src/pages/StudentSections/ @developer2
+
+# Dashboard & UI (Developer 3)
+/src/components/StudentDashboard.jsx @developer3
+/src/components/AdminDashboard.jsx @developer3
+/src/pages/Overview.jsx @developer3
+/src/App.css @developer3
+
+# Career System (Developer 4)
+/src/components/career/ @developer4
+/src/services/api.js @developer4
+/src/pages/ExportReportPage.jsx @developer4
+
+# Shared Components
+/src/components/ui/ @developer1 @developer3
+/src/hooks/ @developer2 @developer4
